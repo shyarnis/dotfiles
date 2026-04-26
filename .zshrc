@@ -123,6 +123,9 @@ alias logg='nvim "$(date +%Y-%m-%d).md"'
 alias night='redshift -P -O 2500'
 alias light='redshift -x'
 alias pdf="sioyek"
+alias lg="lazygit"
+alias oc="opencode"
+alias c="claude"
 alias trash="cd ~/.local/share/Trash/files/"
 alias stredis="sudo systemctl stop redis"
 alias stpostgres="sudo systemctl stop postgresql.service"
@@ -199,4 +202,9 @@ twl() {
   fi
 
   cd "$log_dir" && nvim "$file"
+}
+
+# copy contents into clipboard
+ccat() {
+  cat "$1" | xclip -selection clipboard
 }

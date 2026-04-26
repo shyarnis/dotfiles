@@ -8,6 +8,8 @@ local font_size = 10.5
 local enable_blur = false
 local opacity = 0.95
 local color_scheme = "Catppuccin Mocha"
+-- local color_scheme = "kanagawabones"
+-- local color_scheme = "Kanagawa (Gogh)"
 local use_ligatures = true
 local show_tab_bar = true
 
@@ -35,6 +37,7 @@ config.color_scheme = color_scheme
 config.enable_tab_bar = show_tab_bar
 config.hide_tab_bar_if_only_one_tab = false
 config.use_fancy_tab_bar = false
+config.tab_bar_at_bottom = false
 config.tab_max_width = 14
 
 -- Scrollback
