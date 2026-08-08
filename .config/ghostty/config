@@ -1,0 +1,158 @@
+# ~/.config/ghostty/config
+# Port of a WezTerm setup — Linux Mint / Cinnamon (GTK4, X11)
+#
+# IMPORTANT: comments must be on their own line. Ghostty does NOT
+# support trailing comments after a value.
+#
+#   validate:  ghostty +validate-config
+#   themes:    ghostty +list-themes
+#   defaults:  ghostty +show-config --default --docs
+#   reload:    ctrl+shift+comma  (inside Ghostty)
+
+
+# ─── Font ────────────────────────────────────────────────────────────
+# Repeat font-family to build a fallback chain, in order of preference.
+font-family = Iosevka Nerd Font
+font-family = JetBrainsMono Nerd Font
+font-family = FiraCode Nerd Font
+font-size = 10.5
+
+# Ligatures are ON by default. Uncomment all three to turn them off.
+# font-feature = -calt
+# font-feature = -clig
+# font-feature = -liga
+
+
+# ─── Theme & transparency ────────────────────────────────────────────
+# If this errors, run: ghostty +list-themes | grep -i catppuccin
+# and use the exact name your build ships. A local theme file at
+# ~/.config/ghostty/themes/catppuccin-mocha also satisfies this line.
+theme = catppuccin-mocha
+
+background-opacity = 0.95
+#background-opacity = 1.00
+
+# X11/Cinnamon can't blur anyway.
+background-blur = false
+
+# Dim panes you aren't typing in. unfocused-split-opacity = 0.85
+
+# ─── Window ──────────────────────────────────────────────────────────
+window-decoration = none
+
+# initial_cols / initial_rows, in cells.
+window-width = 100
+window-height = 30
+
+window-padding-x = 4
+window-padding-y = 2
+window-padding-balance = false
+window-inherit-working-directory = true
+window-inherit-font-size = true
+window-new-tab-position = end
+
+# Kill the size popup while dragging.
+resize-overlay = never
+
+
+# ─── Tabs ────────────────────────────────────────────────────────────
+# hide_tab_bar_if_only_one_tab = false
+window-show-tab-bar = always
+
+# tab_bar_at_bottom = false
+gtk-tabs-location = top
+
+# Nearest thing to tab_max_width: tabs size to content, not full width.
+gtk-wide-tabs = false
+
+# ─── Cursor & mouse ──────────────────────────────────────────────────
+cursor-style = block
+cursor-style-blink = false
+mouse-hide-while-typing = true
+
+# Matches WezTerm's default select-to-copy behaviour.
+copy-on-select = true
+
+link-url = true
+
+
+# ─── Behaviour ───────────────────────────────────────────────────────
+# NOTE: this is BYTES, not lines. Default is 10MB.
+scrollback-limit = 10000000
+
+# Matches confirm = false in your WezTerm close actions.
+confirm-close-surface = false
+
+clipboard-paste-protection = true
+shell-integration = detect
+shell-integration-features = cursor,sudo,title
+app-notifications = no-clipboard-copy
+
+
+# ═══ KEYBINDS ════════════════════════════════════════════════════════
+
+# ── Tabs ──
+keybind = ctrl+shift+t=new_tab
+keybind = ctrl+tab=next_tab
+keybind = ctrl+shift+tab=previous_tab
+keybind = ctrl+shift+arrow_left=move_tab:-1
+keybind = ctrl+shift+arrow_right=move_tab:+1
+keybind = ctrl+shift+o=toggle_tab_overview
+
+# alt+1..9 → jump to tab
+keybind = alt+physical:one=goto_tab:1
+keybind = alt+physical:two=goto_tab:2
+keybind = alt+physical:three=goto_tab:3
+keybind = alt+physical:four=goto_tab:4
+keybind = alt+physical:five=goto_tab:5
+keybind = alt+physical:six=goto_tab:6
+keybind = alt+physical:seven=goto_tab:7
+keybind = alt+physical:eight=goto_tab:8
+keybind = alt+physical:nine=goto_tab:9
+
+# ── Closing ──
+# close_surface closes the split if there is one, else the tab.
+# That's your ctrl+d Lua callback, built in.
+keybind = ctrl+d=close_surface
+keybind = ctrl+shift+w=close_surface
+keybind = ctrl+shift+q=close_window
+
+# ── Splits: { = split right, } = split down ──
+keybind = ctrl+shift+bracket_left=new_split:right
+keybind = ctrl+shift+bracket_right=new_split:down
+
+# ── Pane navigation ──
+keybind = ctrl+shift+h=goto_split:left
+keybind = ctrl+shift+j=goto_split:down
+keybind = ctrl+shift+k=goto_split:up
+keybind = ctrl+shift+l=goto_split:right
+keybind = ctrl+shift+z=toggle_split_zoom
+keybind = ctrl+shift+e=equalize_splits
+
+# ── Titles ──
+keybind = ctrl+shift+semicolon=prompt_surface_title
+
+# ── Windows ──
+keybind = ctrl+shift+n=new_window
+keybind = alt+enter=toggle_fullscreen
+
+# ── Font size ──
+keybind = ctrl+equal=increase_font_size:1
+keybind = ctrl+minus=decrease_font_size:1
+keybind = ctrl+physical:zero=reset_font_size
+
+# ── Clipboard / scroll (Ghostty defaults, listed for clarity) ──
+keybind = ctrl+shift+c=copy_to_clipboard
+keybind = ctrl+shift+v=paste_from_clipboard
+keybind = shift+page_up=scroll_page_up
+keybind = shift+page_down=scroll_page_down
+keybind = ctrl+shift+home=scroll_to_top
+keybind = ctrl+shift+end=scroll_to_bottom
+
+# ── Misc ──
+keybind = f11=toggle_fullscreen
+keybind = ctrl+shift+comma=reload_config
+keybind = ctrl+shift+i=inspector:toggle
+
+# No built-in scrollback search yet — dump the buffer and search there.
+keybind = ctrl+shift+f=write_scrollback_file:open
