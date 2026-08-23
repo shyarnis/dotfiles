@@ -113,7 +113,6 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
-. "$HOME/.local/bin/env"
 bury_copy() { mkdir -p `dirname $2` && cp "$1" "$2"; }
 
 # aliases
@@ -126,6 +125,7 @@ alias pdf="sioyek"
 alias lg="lazygit"
 alias oc="opencode"
 alias c="claude"
+alias r="clear"
 alias trash="cd ~/.local/share/Trash/files/"
 alias stredis="sudo systemctl stop redis"
 alias stpostgres="sudo systemctl stop postgresql.service"
@@ -134,21 +134,6 @@ alias stdocker="sudo systemctl stop docker.socket"
 # token
 alias tok1="cat ~/work/token | xclip -selection clipboard"
 alias tok2="cat ~/work/tokenWork | xclip -selection clipboard"
-
-# pnpm
-export PNPM_HOME="~/.local/share/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
-esac
-
-# opencode
-export PATH=$HOME/.opencode/bin:$PATH
-export PATH="$HOME/.cargo/bin:$PATH"
-export PATH="$HOME/.local/bin:$PATH"
-
-# zig
-export PATH="/opt/zig:$PATH"
 
 # today work log
 twl() {
@@ -208,3 +193,27 @@ twl() {
 ccat() {
   cat "$1" | xclip -selection clipboard
 }
+
+# opencode
+export PATH=/home/fenix/.opencode/bin:$PATH
+export PATH="$HOME/.local/bin:$PATH"
+
+# go
+export PATH=$PATH:/usr/local/go/bin
+export GOPATH=$HOME/go
+export PATH=$PATH:/usr/local/go/bin:$GOPATH/bin
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/fenix/.local/bin:$PATH"
+
+# zig path
+export PATH="$HOME/.local/bin/zig-compiler:$PATH"
+
+# pnpm
+export PNPM_HOME="/home/fenix/.local/share/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+# pnpm end
