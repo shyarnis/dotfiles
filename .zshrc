@@ -103,9 +103,15 @@ source $ZSH/oh-my-zsh.sh
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
-# cursor alias
-cursor() {
-	/opt/cursor.appimage --no-sandbox "${@}" > /dev/null 2>&1 & disown
+# intellij idea launchers
+# i26 .  -> IntelliJ IDEA 2026.1.3 (Ultimate)
+# i24 .  -> IntelliJ IDEA 2024.3.7.1 (Ultimate)
+i26() {
+	/opt/intellij-idea-2026/bin/idea "${@:-.}" > /dev/null 2>&1 & disown
+}
+
+i24() {
+	/opt/intellij-idea-ultimate-2024/bin/idea "${@:-.}" > /dev/null 2>&1 & disown
 }
 
 
