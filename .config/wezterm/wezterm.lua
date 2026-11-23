@@ -13,6 +13,9 @@ local color_scheme = "Catppuccin Mocha"
 local use_ligatures = true
 local show_tab_bar = true
 
+-- Shell
+config.default_prog = { "/usr/bin/fish", "--login" }
+
 -- Window
 config.window_decorations = "NONE"
 config.initial_rows = 30
