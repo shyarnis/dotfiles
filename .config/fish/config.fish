@@ -63,9 +63,16 @@ prompt --apply
 function fish_user_key_bindings
     # fzf: ctrl-r history, ctrl-t files, alt-c cd
     functions -q fzf_key_bindings; and fzf_key_bindings
-    # ctrl-f accepts the autosuggestion, ctrl-e accepts one word
+    # Emacs-style keys in vi insert mode, like zsh.
+    # At the end of the line, ctrl-f / ctrl-e / alt-f also accept the autosuggestion
+    # (ctrl-f/ctrl-e accept all of it, alt-f accepts one word).
+    bind -M insert ctrl-a beginning-of-line
+    bind -M insert ctrl-e end-of-line
+    bind -M insert ctrl-b backward-char
     bind -M insert ctrl-f forward-char
-    bind -M insert ctrl-e forward-word
+    bind -M insert ctrl-p up-or-search
+    bind -M insert ctrl-n down-or-search
+    bind -M insert alt-backspace backward-kill-word
 end
 
 # ─── Aliases (from .zshrc) ───────────────────────────────────────────
