@@ -12,13 +12,14 @@
 
 # ─── Font ────────────────────────────────────────────────────────────
 # Repeat font-family to build a fallback chain, in order of preference.
+font-family = OpenMono Nerd
 font-family = Iosevka Nerd Font
 font-family = JetBrainsMono Nerd Font
 font-family = FiraCode Nerd Font
 font-size = 10.5
 
 # Window and tab titles, so the tab bar matches the terminal font.
-window-title-font-family = Iosevka Nerd Font
+window-title-font-family = OpenMono Nerd
 
 # Ligatures are ON by default. Uncomment all three to turn them off.
 # font-feature = -calt

@@ -3,7 +3,7 @@ local act = wezterm.action
 local config = wezterm.config_builder()
 
 -- User settings
-local font_name = "Iosevka Nerd Font"
+local font_name = "OpenMono Nerd"
 local font_size = 10.5
 local enable_blur = false
 local opacity = 0.95
@@ -24,6 +24,8 @@ config.initial_cols = 100
 -- Font
 config.font = wezterm.font_with_fallback({
 	font_name,
+	"OpenMono Nerd",
+	"Iosevka Nerd Font",
 	"JetBrainsMono Nerd Font",
 	"FiraCode Nerd Font",
 })
