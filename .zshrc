@@ -114,6 +114,17 @@ i24() {
 	/opt/intellij-idea-ultimate-2024/bin/idea "${@:-.}" > /dev/null 2>&1 & disown
 }
 
+# jv 21 / jv 23 -> switch java + javac; jv -> list installed
+jv() {
+	[ -z "$1" ] && { update-alternatives --list java; return; }
+	local bin=$(update-alternatives --list java | grep -E -- "-$1[.-]" | head -1)
+	[ -z "$bin" ] && { echo "no java $1"; return 1; }
+	local dir=${bin%/java}
+	sudo update-alternatives --set java "$dir/java" &&
+	sudo update-alternatives --set javac "$dir/javac" &&
+	java -version 2>&1 | head -1
+}
+
 
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
